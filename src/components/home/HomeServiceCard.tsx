@@ -28,7 +28,10 @@ export default function HomeServiceCard({
 
   return (
     <li className={styles.card}>
-      <h3 className={styles.cardTitle}>{service.title}</h3>
+      <div className={styles.cardHead}>
+        <h3 className={styles.cardTitle}>{service.title}</h3>
+        {service.isNew && <span className={styles.badgeNew}>Новинка</span>}
+      </div>
       <p className={styles.headline}>{service.headline}</p>
 
       <button

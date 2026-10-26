@@ -263,10 +263,12 @@ export const getAllReviews = async () => {
 }
 
 /**
- * Популярные сервисы каталога — лента блока «Сервисы 1С» на главной.
+ * Популярные сервисы и новинки каталога — лента блока «Сервисы 1С» на
+ * главной. Новинки идут первыми: их выносят на главную, чтобы заметили,
+ * а в конце прокрутки до них мало кто доходит.
  *
  * Лимит по умолчанию щедрый: блок прокручивается горизонтально и должен
- * показывать все сервисы с флагом «Популярное», а не первые три. Число
+ * показывать все сервисы с этими флагами, а не первые три. Число
  * оставлено предохранителем на случай, если флаг когда-нибудь проставят
  * всему каталогу.
  *
@@ -274,14 +276,16 @@ export const getAllReviews = async () => {
  * open(categorySlug, slug), и без глубины category останется числом.
  * Тот же подводный камень, что у getITS.
  */
-export const getPopularServices = async (limit = 24): Promise<Service[]> => {
+export const getHomeServices = async (limit = 24): Promise<Service[]> => {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'services',
-    where: { and: [VISIBLE, { isPopular: { equals: true } }] },
+    where: {
+      and: [VISIBLE, { or: [{ isPopular: { equals: true } }, { isNew: { equals: true } }] }],
+    },
     limit,
     depth: 1,
-    sort: 'title',
+    sort: ['-isNew', 'title'],
   })
   return docs
 }

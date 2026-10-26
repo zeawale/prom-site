@@ -145,6 +145,29 @@
   background: var(--surface-muted);
 }
 
+/* Бейдж в строку с названием, а не отдельной строкой: высота карточки
+   фиксирована, и лишняя строка съела бы запас между блоками */
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Тот же бейдж, что у карточки каталога (catalog/ServiceCard.module.css).
+   «Популярное» здесь не выводится: популярна вся лента */
+.badgeNew {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 8px;
+  font-size: var(--fs-label-11);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+  color: var(--text-inverse);
+  background: var(--surface-brand);
+}
+
 .cardTitle {
   font-size: var(--fs-h4);
   font-weight: var(--fw-bold);

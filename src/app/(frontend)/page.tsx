@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getHome, getHomeReviews, getPopularServices, getSettings } from '@/lib/queries'
+import { getHome, getHomeReviews, getHomeServices, getSettings } from '@/lib/queries'
 import HomeHero from '@/components/home/HomeHero'
 import StateCards, { type StateItem } from '@/components/home/StateCards'
 import BlueBand from '@/components/home/BlueBand'
@@ -28,7 +28,7 @@ export default async function HomePage() {
     getHome(),
     getSettings(),
     getHomeReviews(),
-    getPopularServices(),
+    getHomeServices(),
   ])
 
   const states = home.states

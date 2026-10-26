@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { iconField } from './fields/iconField'
+import { revalidatePath } from 'next/cache'
 import { revalidateSection } from '@/lib/revalidate'
 
 export const Services: CollectionConfig = {
@@ -7,17 +8,21 @@ export const Services: CollectionConfig = {
   access: {
     read: () => true,
   },
+  /* Главная тоже: её лента «Сервисы 1С» собирается по флагам
+     «Популярное» и «Новинка» */
   hooks: {
     afterChange: [
       ({ req }) => {
         if (req?.context?.disableRevalidate) return
         revalidateSection('/services')
+        revalidatePath('/')
       },
     ],
     afterDelete: [
       ({ req }) => {
         if (req?.context?.disableRevalidate) return
         revalidateSection('/services')
+        revalidatePath('/')
       },
     ],
   },
