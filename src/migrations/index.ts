@@ -3,6 +3,7 @@ import * as migration_20260929_150731_drop_state_labels from './20260929_150731_
 import * as migration_20261001_105107_add_about_photo_caption from './20261001_105107_add_about_photo_caption'
 import * as migration_20261001_112229_drop_review_role from './20261001_112229_drop_review_role'
 import * as migration_20261016_122014_add_product_faq from './20261016_122014_add_product_faq'
+import * as migration_20261026_184343_payload_3_92_reset_password_requested_at from './20261026_184343_payload_3_92_reset_password_requested_at'
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261016_122014_add_product_faq.up,
     down: migration_20261016_122014_add_product_faq.down,
     name: '20261016_122014_add_product_faq',
+  },
+  {
+    up: migration_20261026_184343_payload_3_92_reset_password_requested_at.up,
+    down: migration_20261026_184343_payload_3_92_reset_password_requested_at.down,
+    name: '20261026_184343_payload_3_92_reset_password_requested_at',
   },
 ]
