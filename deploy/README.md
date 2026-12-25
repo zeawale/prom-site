@@ -83,7 +83,7 @@ chmod 600 /srv/prom-site/.env
 
 - `PAYLOAD_SECRET` — **новый**, сгенерировать на сервере (`openssl rand -hex 32`). Локальный светился в чате.
 - `NEXT_PUBLIC_SITE_URL` — строго `https://www.pm52.ru`, с www и без слэша: по нему proxy сводит домены, по нему собираются canonical и sitemap.
-- Значения секретов — из `claude-brain-local/_secrets/keys.md`, в репозиторий не попадают.
+- Значения секретов хранятся отдельно, в репозиторий не попадают.
 
 ## 5. База с нуля и сборка
 
